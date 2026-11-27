@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <h1>
+        Login
+    </h1>
+    <!-- Sends the data from the user input to the root url using a post request, this goes to the 
+     form in routes where the POST request is accepted -->
+    <div style="display: grid; grid-template-columns: 200px 1fr; gap: 1px;">       
+         <span>Enter Username:</span>
+        <span>Enter Password:</span>
+    </div>
+    <form action="{{ url_for('login') }}" method="POST">
+        <input type="text" name="user_name"/></input>
+        <input type="text" name="password"/></input>
+        <input type="submit" value="Enter"></input>
+    </form>
+    <!-- User has an option to go to another html page to create their account -->
+    <h3>Need to create an account? <a href="{{ url_for('create_account') }}">Click Here</a></h3>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+                {% for message in messages %}
+                <li>{{message}}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    
+</head>
+</html>
