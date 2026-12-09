@@ -1,6 +1,6 @@
 import sqlalchemy as sa
 from sqlalchemy.orm import session, DeclarativeBase, sessionmaker, mapped_column
-from sqlalchemy import Integer, String, ForeignKey
+from sqlalchemy import Integer, String, ForeignKey, Text
 from sqlalchemy.engine import URL
 import os
 
@@ -43,7 +43,7 @@ class Logins(Base):
     # Usernames should be 20 chars or less, not empty and unique
     user_name = mapped_column(String(20), nullable=False, unique=True)
     # Passwords only need to be a string, not empty
-    password = mapped_column(String, nullable=False)
+    password = mapped_column(String(255), nullable=False)
 
 class Urls(Base):
     # Sets the name of my database table to urls
@@ -55,7 +55,7 @@ class Urls(Base):
     # short url, max length is 50 chars and have to be both unique and cant be emopty
     short_url = mapped_column(String(50), nullable=False, unique=True)
     # Orginial user input: has to be a string and cannot be empty
-    original_url = mapped_column(String, nullable=False)
+    original_url = mapped_column(Text, nullable=False)
 
 
 # Used CHATGPT, prompt: How to change SQL creation for Base.metadata.create_all(db_urls) to switch between mysql and sqlite
