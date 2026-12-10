@@ -1,5 +1,3 @@
-  
-
 # Binds the port 5000 to accept connects from any IP at that port
 bind = "0.0.0.0:5000"
 

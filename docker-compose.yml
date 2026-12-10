@@ -1,5 +1,7 @@
+# Got this code from Chatgpt asking how to make a yaml file to work with my database and env
+# Defines what docker needs to manage which is flask and mySQL
 services:
   web:
-    build: .
-    env_file:
+    build: . # Builds docker image at current directory
+    env_file: # loads envirement variables from the env file
       - .env
