@@ -102,7 +102,7 @@ def main():
     if request.method == "POST":
 
         # Stores the long url user input 
-        original_url = request.form['long_url']
+        original_url = request.form['original_url']
 
         # Creates a short url of 6 random letter/number combinations
         short_url = ''.join(random.choices(string.ascii_letters + string.digits, k=6))
