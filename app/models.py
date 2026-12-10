@@ -10,11 +10,13 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 database_path_urls = os.path.join(basedir, 'short_urls.sqlite')
 database_path_logins = os.path.join(basedir, 'logins.sqlite')
 
-# USED CHATGPT Prompt: "how to direct mysql to work with sqlite while having sqlite continue to run locally, 
+# USED CHATGPT: Prompt: "how to direct mysql to work with sqlite while having sqlite continue to run locally, 
 # with two engines for urls and login tables using db_urls = sa.create_engine(f"sqlite:///{database_path_urls}")
 # and db_logins = sa.create_engine(f"sqlite:///{database_path_logins}")"
 
+# IF the webpage is accessed through Docker deployment then use MYSQL 
 if os.getenv("DATABASE_TYPE") == "mysql":
+    # Creates a MySQL database URL with SQLachelemy
     mysql_url = URL.create(
         drivername="mysql+mysqldb",
         username=os.getenv("MYSQL_USER"),
@@ -26,6 +28,7 @@ if os.getenv("DATABASE_TYPE") == "mysql":
     engine_urls = sa.create_engine(mysql_url)
     engine_logins = engine_urls
 
+# IF accessed locally use 
 else:
     # Sets up the ablity to interact (add, delete, update data) in the linked database file 
     engine_urls = sa.create_engine(f"sqlite:///{database_path_urls}")
@@ -54,17 +57,17 @@ class Urls(Base):
     id = mapped_column(Integer, primary_key=True)
     # short url, max length is 50 chars and have to be both unique and cant be emopty
     short_url = mapped_column(String(50), nullable=False, unique=True)
-    # Orginial user input: has to be a string and cannot be empty
+    # Orginial user input url: has to be Text and cannot be empty
     original_url = mapped_column(Text, nullable=False)
 
 
-# Used CHATGPT, prompt: How to change SQL creation for Base.metadata.create_all(db_urls) to switch between mysql and sqlite
-# This creates the tables from all the Base models
 db_session_urls = sessionmaker(bind=engine_urls)
 db_session_logins = sessionmaker(bind=engine_logins)
 
+# This creates the tables from all the Base models
 Base.metadata.create_all(engine_urls)
 
+# Used CHATGPT, prompt: How to change SQL creation for Base.metadata.create_all(db_urls) to switch between mysql and sqlite
 if engine_logins is not engine_urls:
     Base.metadata.create_all(engine_logins)
 
