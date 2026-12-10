@@ -24,7 +24,7 @@ if os.getenv("DATABASE_TYPE") == "mysql":
         host=os.getenv("MYSQL_HOST", "127.0.0.1"),
         database=os.getenv("MYSQL_DB", "csc203_urls")
     )
-
+    # Creates the accessablity for the web app to interact with mySQL
     engine_urls = sa.create_engine(mysql_url)
     engine_logins = engine_urls
 

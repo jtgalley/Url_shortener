@@ -138,11 +138,14 @@ def main():
             flash(f'{request.url_root}{short_url}') # Used to show message on the website, this outputs the link to be copied
             
             return redirect(url_for('main')) # Redirects the browser to the default url
-        
+
+    # Gets all the user's urls and displays them for the logged in user
     with db_session_urls() as db_session:
+        # finds the user id in the database
         user_urls = db_session.query(Urls).filter(
             Urls.user_id == session['user_id']
         ).all()            
+        # Renders the urls to the table
         return render_template('main.html', urls=user_urls)
     # 
     return render_template('main.html', urls=user_urls)
