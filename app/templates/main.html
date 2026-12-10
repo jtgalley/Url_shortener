@@ -7,7 +7,7 @@
     <!-- Sends the data from the user input to the root url using a post request, this goes to the 
      form in routes where the POST request is accepted -->
     <form action="{{ url_for('main') }}" method="POST">
-        <input type="text" name="long_url"/>
+        <input type="url" name="original_url" required> <!-- ASKED Chatgpt how to require input to be a url that cant be null in html-->
         <input type="submit" value="Enter"></input>
     </form>
     <a href="{{ url_for('logout') }}">Logout</a>
